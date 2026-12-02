@@ -1,0 +1,32 @@
+# Maven build output
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# Database credentials & environment secrets
+.env
+.env.*
+src/main/resources/db.properties
+*.properties.local
+
+# User-uploaded runtime media (keep folder structure only)
+src/main/webapp/uploads/*
+!src/main/webapp/uploads/.gitkeep
+
+# Eclipse IDE
+.classpath
+.project
+.settings/
+
+# IntelliJ IDEA / VS Code
+.idea/
+*.iml
+.vscode/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,23 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<div class="admin-tabs">
+    <a href="${pageContext.request.contextPath}/admin"
+       class="admin-tab ${empty param.action or param.action == 'dashboard' ? 'active' : ''}">
+        Dashboard
+    </a>
+    <a href="${pageContext.request.contextPath}/admin?action=products"
+       class="admin-tab ${param.action == 'products' or param.action == 'addProduct' or param.action == 'editProduct' ? 'active' : ''}">
+        Products
+    </a>
+    <a href="${pageContext.request.contextPath}/admin?action=categories"
+       class="admin-tab ${param.action == 'categories' ? 'active' : ''}">
+        Categories
+    </a>
+    <a href="${pageContext.request.contextPath}/admin?action=orders"
+       class="admin-tab ${param.action == 'orders' or param.action == 'orderDetails' ? 'active' : ''}">
+        Orders
+    </a>
+    <a href="${pageContext.request.contextPath}/admin?action=customers"
+       class="admin-tab ${param.action == 'customers' ? 'active' : ''}">
+        Customers
+    </a>
+</div>

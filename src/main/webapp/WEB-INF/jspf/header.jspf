@@ -1,0 +1,70 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<fmt:setLocale value="en_IN"/>
+<header class="sn-header">
+    <div class="container">
+        <div class="sn-topbar">
+            <a href="${pageContext.request.contextPath}/home" class="sn-logo">
+                <div class="sn-logo-badge">SN</div>
+                <div class="sn-logo-text">
+                    <span class="sn-logo-name">Shop<span>Now</span></span>
+                    <span class="sn-logo-tagline">Everything You Love, One Click Away.</span>
+                </div>
+            </a>
+
+            <button type="button" id="mobileNavToggle" class="sn-mobile-toggle" aria-label="Toggle Menu">&#9776;</button>
+
+            <form id="headerSearchForm" action="${pageContext.request.contextPath}/products" method="get" class="sn-search-form">
+                <input type="text" id="headerSearchInput" name="q" class="sn-search-input"
+                       value="<c:out value='${param.q}'/>"
+                       placeholder="Search mobiles, laptops, shoes, fashion, home &amp; more...">
+                <button type="submit" class="sn-search-btn">Search</button>
+            </form>
+
+            <nav id="headerNavActions" class="sn-nav-actions">
+                <c:choose>
+                    <c:when test="${not empty sessionScope.user}">
+                        <c:if test="${sessionScope.user.admin}">
+                            <a href="${pageContext.request.contextPath}/admin" class="sn-nav-link sn-admin-pill">Admin Panel</a>
+                        </c:if>
+                        <a href="${pageContext.request.contextPath}/orders" class="sn-nav-link">Orders</a>
+                        <a href="${pageContext.request.contextPath}/profile" class="sn-nav-link">
+                            &#128100; <c:out value="${sessionScope.user.fullName}"/>
+                        </a>
+                        <a href="${pageContext.request.contextPath}/cart" class="sn-nav-link sn-cart-link">
+                            &#128722; Cart
+                            <span class="sn-cart-badge">
+                                <c:out value="${empty sessionScope.cartCount ? 0 : sessionScope.cartCount}"/>
+                            </span>
+                        </a>
+                        <a href="${pageContext.request.contextPath}/logout" class="sn-nav-link">Logout</a>
+                    </c:when>
+                    <c:otherwise>
+                        <a href="${pageContext.request.contextPath}/login" class="sn-nav-link">Sign In</a>
+                        <a href="${pageContext.request.contextPath}/register" class="sn-nav-link">Register</a>
+                        <a href="${pageContext.request.contextPath}/cart" class="sn-nav-link sn-cart-link">
+                            &#128722; Cart <span class="sn-cart-badge">0</span>
+                        </a>
+                    </c:otherwise>
+                </c:choose>
+            </nav>
+        </div>
+    </div>
+
+    <div class="sn-subnav">
+        <div class="container">
+            <ul class="sn-subnav-list">
+                <li><a href="${pageContext.request.contextPath}/home">Home</a></li>
+                <li><a href="${pageContext.request.contextPath}/products">All Products</a></li>
+                <li><a href="${pageContext.request.contextPath}/products?sort=discount">Today's Deals</a></li>
+                <li><a href="${pageContext.request.contextPath}/products?categoryId=1">Electronics</a></li>
+                <li><a href="${pageContext.request.contextPath}/products?categoryId=2">Mobiles</a></li>
+                <li><a href="${pageContext.request.contextPath}/products?categoryId=3">Fashion</a></li>
+                <li><a href="${pageContext.request.contextPath}/products?categoryId=4">Shoes</a></li>
+                <li><a href="${pageContext.request.contextPath}/products?categoryId=5">Home &amp; Furniture</a></li>
+                <li><a href="${pageContext.request.contextPath}/products?categoryId=6">Beauty</a></li>
+                <li><a href="${pageContext.request.contextPath}/products?categoryId=7">Accessories</a></li>
+            </ul>
+        </div>
+    </div>
+</header>

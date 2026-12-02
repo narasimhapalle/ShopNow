@@ -1,0 +1,49 @@
+<footer class="sn-footer">
+    <div class="sn-back-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        Back to top &uarr;
+    </div>
+    <div class="container">
+        <div class="sn-footer-grid">
+            <div>
+                <h4>ShopNow</h4>
+                <p style="font-size: 0.86rem; line-height: 1.6;">
+                    Everything You Love, One Click Away. Trusted online shopping for electronics,
+                    fashion, footwear, home essentials, and lifestyle gear across India.
+                </p>
+            </div>
+            <div>
+                <h4>Shop Categories</h4>
+                <ul>
+                    <li><a href="${pageContext.request.contextPath}/products?categoryId=1">Electronics</a></li>
+                    <li><a href="${pageContext.request.contextPath}/products?categoryId=2">Mobiles</a></li>
+                    <li><a href="${pageContext.request.contextPath}/products?categoryId=3">Fashion</a></li>
+                    <li><a href="${pageContext.request.contextPath}/products?categoryId=4">Shoes</a></li>
+                    <li><a href="${pageContext.request.contextPath}/products?categoryId=5">Home &amp; Furniture</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Customer Account</h4>
+                <ul>
+                    <li><a href="${pageContext.request.contextPath}/profile">My Profile</a></li>
+                    <li><a href="${pageContext.request.contextPath}/orders">My Orders</a></li>
+                    <li><a href="${pageContext.request.contextPath}/cart">Shopping Cart</a></li>
+                    <li><a href="${pageContext.request.contextPath}/login">Sign In</a></li>
+                    <li><a href="${pageContext.request.contextPath}/register">Create Account</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Why ShopNow?</h4>
+                <ul>
+                    <li>100% Authentic Products</li>
+                    <li>Cash on Delivery Available</li>
+                    <li>Fast Pan-India Shipping</li>
+                    <li>Secure BCrypt Account Protection</li>
+                </ul>
+            </div>
+        </div>
+        <div class="sn-footer-bottom">
+            &copy; 2026 ShopNow E-Commerce. Built with Java 17, Jakarta Servlets, JSP, JSTL, JDBC &amp; MySQL.
+        </div>
+    </div>
+</footer>
+<script src="${pageContext.request.contextPath}/js/app.js"></script>
